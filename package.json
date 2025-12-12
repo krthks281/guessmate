@@ -1,0 +1,55 @@
+{
+  "name": "guessmate",
+  "version": "1.0.0",
+  "description": "Interactive game companion with customizable mascots, speech bubbles, and emotion animations",
+  "main": "dist/guessmate.min.js",
+  "module": "src/guessmate.js",
+  "style": "dist/guessmate.min.css",
+  "files": [
+    "dist/",
+    "src/",
+    "mascots/"
+  ],
+  "scripts": {
+    "build": "npm run build:js && npm run build:css",
+    "build:js": "terser src/guessmate.js src/mascot-animator.js -o dist/guessmate.min.js --compress --mangle",
+    "build:css": "cleancss -o dist/guessmate.min.css src/guessmate.css",
+    "dev": "live-server --open=examples/basic.html",
+    "test": "echo \"No tests specified yet\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/krthks281/guessmate.git"
+  },
+  "keywords": [
+    "game",
+    "companion",
+    "mascot",
+    "assistant",
+    "chat",
+    "avatar",
+    "animation",
+    "svg",
+    "interactive",
+    "ui-component"
+  ],
+  "author": "Karthikeyan Saravanan",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/krthks281/guessmate/issues"
+  },
+  "homepage": "https://github.com/krthks281/guessmate#readme",
+  "devDependencies": {
+    "clean-css-cli": "^5.6.3",
+    "live-server": "^1.2.2",
+    "terser": "^5.27.0"
+  },
+  "peerDependencies": {
+    "animejs": "^3.2.0"
+  },
+  "peerDependenciesMeta": {
+    "animejs": {
+      "optional": true
+    }
+  }
+}

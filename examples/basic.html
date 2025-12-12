@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guessmate - Basic Example</title>
+    <link rel="stylesheet" href="../src/guessmate.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px;
+            color: white;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .demo-section {
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .demo-section h2 {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+            color: #333;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button.primary {
+            background: #007AFF;
+            color: white;
+        }
+
+        button.success {
+            background: #34C759;
+            color: white;
+        }
+
+        button.warning {
+            background: #FF9F0A;
+            color: white;
+        }
+
+        button.danger {
+            background: #FF3B30;
+            color: white;
+        }
+
+        .mascot-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mascot-btn {
+            padding: 10px 16px;
+            font-size: 1.5rem;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid transparent;
+        }
+
+        .mascot-btn.active {
+            border-color: white;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Guessmate</h1>
+        <p class="subtitle">Interactive Game Companion Demo</p>
+
+        <!-- Speech Section -->
+        <div class="demo-section">
+            <h2>💬 Speech</h2>
+            <div class="button-grid">
+                <button onclick="buddy.greet('Friend')">Greet</button>
+                <button onclick="buddy.encourage()" class="primary">Encourage</button>
+                <button onclick="buddy.celebrate()" class="success">Celebrate</button>
+                <button onclick="buddy.comfort()" class="warning">Comfort</button>
+                <button onclick="buddy.hideSpeech()">Hide Speech</button>
+            </div>
+            <div class="input-group">
+                <input type="text" id="custom-message" placeholder="Type a custom message...">
+                <button onclick="sayCustom()" class="primary">Say It!</button>
+            </div>
+        </div>
+
+        <!-- Emotions Section -->
+        <div class="demo-section">
+            <h2>😊 Emotions</h2>
+            <div class="button-grid">
+                <button onclick="buddy.setEmotion('neutral')">😊 Neutral</button>
+                <button onclick="buddy.setEmotion('excited')" class="success">🎉 Excited</button>
+                <button onclick="buddy.setEmotion('encouraging')" class="primary">💪 Encouraging</button>
+                <button onclick="buddy.setEmotion('thinking')">🤔 Thinking</button>
+                <button onclick="buddy.setEmotion('worried')" class="warning">😟 Worried</button>
+                <button onclick="buddy.setEmotion('sad')" class="danger">😢 Sad</button>
+                <button onclick="buddy.setEmotion('celebrating')" class="success">🏆 Celebrating</button>
+            </div>
+        </div>
+
+        <!-- Mascots Section -->
+        <div class="demo-section">
+            <h2>🎭 Mascots</h2>
+            <div class="mascot-selector">
+                <button class="mascot-btn active" onclick="changeMascot('default', this)">👤</button>
+                <button class="mascot-btn" onclick="changeMascot('hockey', this)">🏒</button>
+                <button class="mascot-btn" onclick="changeMascot('football', this)">🏈</button>
+                <button class="mascot-btn" onclick="changeMascot('basketball', this)">🏀</button>
+                <button class="mascot-btn" onclick="changeMascot('soccer', this)">⚽</button>
+            </div>
+        </div>
+
+        <!-- Actions Section -->
+        <div class="demo-section">
+            <h2>⚡ Quick Actions</h2>
+            <div class="button-grid">
+                <button onclick="buddy.react('excited')">Quick Excitement</button>
+                <button onclick="buddy.show()">Show</button>
+                <button onclick="buddy.hide()">Hide</button>
+                <button onclick="runDemo()" class="primary">Run Demo Sequence</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Made with ❤️ | <a href="https://github.com/krthks281/guessmate">GitHub</a></p>
+        </div>
+    </div>
+
+    <!-- Anime.js for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+
+    <!-- Guessmate -->
+    <script src="../src/mascot-animator.js"></script>
+    <script src="../src/guessmate.js"></script>
+
+    <script>
+        // Initialize Guessmate
+        const buddy = new Guessmate({
+            position: 'bottom-left',
+            mascot: 'default',
+            mascotPath: '../mascots/',
+            messages: {
+                greeting: 'Welcome to the demo!',
+                encouragement: ['You\'re doing great!', 'Keep it up!', 'Awesome!'],
+                success: ['Fantastic!', 'You rock!', 'Amazing job!'],
+                failure: ['No worries!', 'You\'ll get it!', 'Keep trying!']
+            },
+            onEmotionChange: (newEmotion, oldEmotion) => {
+                console.log(`Emotion: ${oldEmotion} → ${newEmotion}`);
+            },
+            onClick: () => {
+                buddy.react('excited');
+                buddy.say('Hey! That tickles! 😄');
+            }
+        });
+
+        // Mount to page
+        buddy.mount();
+
+        // Initial greeting
+        setTimeout(() => {
+            buddy.greet('Friend');
+        }, 500);
+
+        // Custom message function
+        function sayCustom() {
+            const input = document.getElementById('custom-message');
+            const message = input.value.trim();
+            if (message) {
+                buddy.say(message);
+                input.value = '';
+            }
+        }
+
+        // Enter key support
+        document.getElementById('custom-message').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sayCustom();
+            }
+        });
+
+        // Change mascot function
+        function changeMascot(mascotName, btn) {
+            // Update active button
+            document.querySelectorAll('.mascot-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Change mascot
+            buddy.setMascot(mascotName);
+            buddy.say(`I'm the ${mascotName} mascot!`);
+        }
+
+        // Demo sequence
+        async function runDemo() {
+            const steps = [
+                () => buddy.say('Watch me show different emotions!', 2000, 'neutral'),
+                () => new Promise(r => setTimeout(r, 2500)),
+                () => buddy.say('I\'m so excited! 🎉', 2000, 'excited'),
+                () => new Promise(r => setTimeout(r, 2500)),
+                () => buddy.say('Hmm, let me think... 🤔', 2000, 'thinking'),
+                () => new Promise(r => setTimeout(r, 2500)),
+                () => buddy.say('You can do it! 💪', 2000, 'encouraging'),
+                () => new Promise(r => setTimeout(r, 2500)),
+                () => buddy.say('We won! 🏆', 2000, 'celebrating'),
+                () => new Promise(r => setTimeout(r, 2500)),
+                () => buddy.say('That was fun! Click around to explore more.', 3000, 'neutral')
+            ];
+
+            for (const step of steps) {
+                await step();
+            }
+        }
+    </script>
+</body>
+</html>

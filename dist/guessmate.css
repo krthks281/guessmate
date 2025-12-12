@@ -1,0 +1,352 @@
+/**
+ * Guessmate - Standalone CSS
+ * Interactive Game Companion Styles
+ *
+ * @version 1.0.0
+ */
+
+/* CSS Variables for easy theming */
+:root {
+    --guessmate-primary: #007AFF;
+    --guessmate-success: #34C759;
+    --guessmate-warning: #FF9F0A;
+    --guessmate-danger: #FF3B30;
+    --guessmate-bg: #ffffff;
+    --guessmate-text: #1d1d1f;
+    --guessmate-text-secondary: #6e6e73;
+    --guessmate-shadow: rgba(0, 0, 0, 0.1);
+    --guessmate-border-radius: 16px;
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --guessmate-bg: #1c1c1e;
+        --guessmate-text: #f5f5f7;
+        --guessmate-text-secondary: #98989d;
+        --guessmate-shadow: rgba(0, 0, 0, 0.3);
+    }
+}
+
+[data-theme="dark"] {
+    --guessmate-bg: #1c1c1e;
+    --guessmate-text: #f5f5f7;
+    --guessmate-text-secondary: #98989d;
+    --guessmate-shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* ===========================================
+   MAIN CONTAINER
+   =========================================== */
+.guessmate {
+    position: fixed;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.guessmate > * {
+    pointer-events: auto;
+}
+
+/* Position variants */
+.guessmate-bottom-left {
+    bottom: 20px;
+    left: 5%;
+}
+
+.guessmate-bottom-right {
+    bottom: 20px;
+    right: 5%;
+}
+
+.guessmate-bottom-center {
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Size variants */
+.guessmate-small {
+    transform: scale(0.8);
+}
+
+.guessmate-medium {
+    transform: scale(1);
+}
+
+.guessmate-large {
+    transform: scale(1.2);
+}
+
+/* ===========================================
+   SPEECH BUBBLE
+   =========================================== */
+.guessmate-speech {
+    position: relative;
+    margin-bottom: 10px;
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.guessmate-speech.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.speech-bubble {
+    position: relative;
+    background: var(--guessmate-bg);
+    border-radius: var(--guessmate-border-radius);
+    padding: 12px 16px;
+    box-shadow: 0 4px 20px var(--guessmate-shadow),
+                0 2px 8px var(--guessmate-shadow);
+    max-width: 250px;
+    min-width: 120px;
+}
+
+.speech-text-container {
+    position: relative;
+}
+
+.speech-text {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--guessmate-text);
+    line-height: 1.4;
+    display: block;
+}
+
+/* Speech bubble tail */
+.speech-tail {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid var(--guessmate-bg);
+}
+
+/* Typing cursor animation */
+.speech-text::after {
+    content: '|';
+    animation: blink-cursor 0.7s infinite;
+    opacity: 0;
+}
+
+.guessmate-speech.visible .speech-text::after {
+    opacity: 1;
+}
+
+@keyframes blink-cursor {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* ===========================================
+   EMOTION STYLES
+   =========================================== */
+.guessmate-speech.emotion-neutral .speech-bubble {
+    border-left: 3px solid #6b7280;
+}
+
+.guessmate-speech.emotion-excited .speech-bubble {
+    border-left: 3px solid var(--guessmate-success);
+    background: linear-gradient(135deg, var(--guessmate-bg) 0%, rgba(52, 199, 89, 0.05) 100%);
+}
+
+.guessmate-speech.emotion-encouraging .speech-bubble {
+    border-left: 3px solid var(--guessmate-primary);
+    background: linear-gradient(135deg, var(--guessmate-bg) 0%, rgba(0, 122, 255, 0.05) 100%);
+}
+
+.guessmate-speech.emotion-thinking .speech-bubble {
+    border-left: 3px solid #8b5cf6;
+    background: linear-gradient(135deg, var(--guessmate-bg) 0%, rgba(139, 92, 246, 0.05) 100%);
+}
+
+.guessmate-speech.emotion-worried .speech-bubble {
+    border-left: 3px solid var(--guessmate-warning);
+    background: linear-gradient(135deg, var(--guessmate-bg) 0%, rgba(255, 159, 10, 0.05) 100%);
+}
+
+.guessmate-speech.emotion-sad .speech-bubble {
+    border-left: 3px solid var(--guessmate-danger);
+    background: linear-gradient(135deg, var(--guessmate-bg) 0%, rgba(255, 59, 48, 0.05) 100%);
+}
+
+.guessmate-speech.emotion-celebrating .speech-bubble {
+    border-left: 3px solid var(--guessmate-success);
+    background: linear-gradient(135deg, var(--guessmate-bg) 0%, rgba(52, 199, 89, 0.1) 100%);
+    animation: celebrate-pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes celebrate-pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.02); }
+}
+
+/* ===========================================
+   MASCOT WRAPPER
+   =========================================== */
+.guessmate-mascot-wrapper {
+    width: 100px;
+    height: 120px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.guessmate-mascot-wrapper:hover {
+    transform: scale(1.05);
+}
+
+.guessmate-mascot-wrapper:active {
+    transform: scale(0.95);
+}
+
+.guessmate-mascot-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guessmate-mascot-container svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 4px 8px var(--guessmate-shadow));
+}
+
+/* ===========================================
+   ANIMATIONS
+   =========================================== */
+
+/* Bounce in animation */
+@keyframes guessmate-bounce-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(50px);
+    }
+    50% {
+        transform: scale(1.05) translateY(-10px);
+    }
+    70% {
+        transform: scale(0.95) translateY(5px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.guessmate.animate-in {
+    animation: guessmate-bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Idle floating animation */
+@keyframes guessmate-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.guessmate-mascot-wrapper {
+    animation: guessmate-float 3s ease-in-out infinite;
+}
+
+/* Wave animation for excited state */
+@keyframes guessmate-wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(15deg); }
+    75% { transform: rotate(-15deg); }
+}
+
+/* ===========================================
+   RESPONSIVE STYLES
+   =========================================== */
+@media (max-width: 768px) {
+    .guessmate {
+        transform: scale(0.9);
+    }
+
+    .guessmate-bottom-left {
+        left: 10px;
+        bottom: 10px;
+    }
+
+    .guessmate-bottom-right {
+        right: 10px;
+        bottom: 10px;
+    }
+
+    .speech-bubble {
+        max-width: 200px;
+        padding: 10px 14px;
+    }
+
+    .speech-text {
+        font-size: 13px;
+    }
+
+    .guessmate-mascot-wrapper {
+        width: 80px;
+        height: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .guessmate {
+        transform: scale(0.8);
+    }
+
+    .speech-bubble {
+        max-width: 160px;
+    }
+
+    .guessmate-mascot-wrapper {
+        width: 70px;
+        height: 90px;
+    }
+}
+
+/* ===========================================
+   ACCESSIBILITY
+   =========================================== */
+@media (prefers-reduced-motion: reduce) {
+    .guessmate,
+    .guessmate-speech,
+    .guessmate-mascot-wrapper,
+    .speech-bubble {
+        animation: none !important;
+        transition: opacity 0.2s ease !important;
+    }
+}
+
+/* Focus styles for keyboard navigation */
+.guessmate-mascot-wrapper:focus {
+    outline: 2px solid var(--guessmate-primary);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .speech-bubble {
+        border: 2px solid var(--guessmate-text);
+    }
+
+    .guessmate-mascot-container svg {
+        filter: none;
+    }
+}
